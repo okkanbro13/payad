@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Fire - IYAZZZTYZ STORE</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#111; color:#fff; margin:0; padding:0; }
+    header { background:#222; padding:20px; text-align:center; }
+    h1 { color:#ffcc00; }
+    .section { max-width:600px; margin:20px auto; background:#1e1e1e; padding:20px; border-radius:12px; }
+    .item { display:flex; justify-content:space-between; margin:10px 0; }
+    button { background:#ffcc00; border:none; padding:5px 10px; border-radius:6px; cursor:pointer; font-weight:bold; }
+    button:hover { background:#e6b800; }
+    .popup { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; }
+    .popup-content { background:#222; padding:20px; border-radius:12px; text-align:center; width:320px; }
+    input { width:90%; padding:8px; margin:5px 0; border-radius:6px; border:none; }
+    a { display:block; text-align:center; margin:20px; color:#00ccff; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Free Fire</h1>
+    <p>Pilih jumlah Diamonds</p>
+  </header>
+
+  <div class="section">
+    <div class="item"><span>70 Diamonds - Rp10.000</span><button onclick="openPopup('70 Diamonds','Rp10.000')">Beli</button></div>
+    <div class="item"><span>140 Diamonds - Rp20.000</span><button onclick="openPopup('140 Diamonds','Rp20.000')">Beli</button></div>
+    <div class="item"><span>355 Diamonds - Rp50.000</span><button onclick="openPopup('355 Diamonds','Rp50.000')">Beli</button></div>
+  </div>
+
+  <a href="index.html">⬅ Kembali</a>
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h3>Konfirmasi Pembelian</h3>
+      <p id="itemName"></p>
+      <p id="itemPrice"></p>
+      
+      <input type="text" id="userId" placeholder="Masukkan ID Player" required>
+      
+      <button onclick="closePopup()">Batalkan</button>
+      <button style="background:#00cc66" onclick="confirmPurchase()">Konfirmasi</button>
+    </div>
+  </div>
+
+  <script>
+    function openPopup(item, price) {
+      document.getElementById('itemName').innerText = "Item: " + item;
+      document.getElementById('itemPrice').innerText = "Harga: " + price;
+      document.getElementById('popup').style.display = "flex";
+    }
+    function closePopup() {
+      document.getElementById('popup').style.display = "none";
+    }
+    function confirmPurchase() {
+      const id = document.getElementById("userId").value;
+      if(id===""){
+        alert("Harap isi ID Player terlebih dahulu!");
+        return;
+      }
+      alert("Pembelian berhasil!\n\n" + 
+            document.getElementById("itemName").innerText + "\n" +
+            document.getElementById("itemPrice").innerText + "\n" +
+            "ID Player: " + id);
+      closePopup();
+    }
+  </script>
+</body>
+</html>
